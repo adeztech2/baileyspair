@@ -1,7 +1,7 @@
 {
-  "name": "adez-nexus-pair",
+  "name": "adez-pair",
   "version": "1.2.0",
-  "description": "Pairing site for the ADEZ NEXUS WhatsApp bot",
+  "description": "Pairing site for the ADEZ PAIR WhatsApp bot",
   "type": "module",
   "scripts": {
     "start": "node server.js"

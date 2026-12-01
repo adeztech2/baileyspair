@@ -92,7 +92,7 @@ const urlBtn  = (text, url) => ({ name: 'cta_url',  buttonParamsJson: JSON.strin
 const copyBtn = (text, code) => ({ name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: text, copy_code: code }) });
 
 const HELP_TEXT =
-  '✅ *ADEZ NEXUS session created*\n\n' +
+  '✅ *ADEZ PAIR session created*\n\n' +
   '1️⃣ Tap *Copy Session ID* (or copy the message above)\n' +
   '2️⃣ Set it as *SESSION_ID* on your host\n' +
   '3️⃣ Deploy your bot\n\n' +
@@ -113,7 +113,7 @@ async function sendSessionButtons(s, jid, session) {
 
   for (const buttons of attempts) {
     try {
-      await B.sendButtons(s, jid, { title: 'ADEZ NEXUS', text: HELP_TEXT, footer: FOOTER, buttons });
+      await B.sendButtons(s, jid, { title: 'ADEZ PAIR', text: HELP_TEXT, footer: FOOTER, buttons });
       return true;
     } catch (e) {
       console.error('session buttons failed:', e.message);
