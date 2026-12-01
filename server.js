@@ -16,5 +16,6 @@ app.get('/health', (_req, res) => res.json({ ok: true }));
 app.listen(parseInt(process.env.PORT || '3000'), () => {
   startKeepAlive();
   const ver = (n) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'node_modules', n, 'package.json'), 'utf8')).version; } catch { return 'missing'; } };
-  console.log(`ADEZ PAIR site running (baileys-latest ${ver('baileys-latest')}, gifted-baileys ${ver('gifted-baileys')}, node ${process.version})`);
+  fetch('https://api.ipify.org').then(r => r.text()).then(ip => console.log('Outbound IP:', ip)).catch(() => {});
+  console.log(`ADEZ NEXUS pair site running (baileys-latest ${ver('baileys-latest')}, gifted-baileys ${ver('gifted-baileys')}, node ${process.version})`);
 });
