@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070912">
 <meta name="color-scheme" content="dark">
-<title>ADEZ PAIR | WhatsApp Pairing</title>
+<title>ADEZ PAIR | Link WhatsApp Bot</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,6 +129,33 @@ header {
   color: var(--grey);
   font-size: 13px;
   margin-top: 9px;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--grey);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.flow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.flow b {
+  color: var(--mint);
+  font-family: var(--mono);
+}
+
+.flow i {
+  color: var(--green);
+  font-style: normal;
 }
 
 /* CARDS */
@@ -465,6 +492,7 @@ footer strong {
 
 @media(max-width:380px) {
   .heading h1 { font-size: 25px; }
+  .flow { gap: 4px; font-size: 9px; }
   .card { padding: 17px; }
   .code-digit { height: 44px; font-size: 17px; }
 }
@@ -486,21 +514,29 @@ footer strong {
       <div class="logo">AP</div>
       ADEZ PAIR
     </div>
-    <span class="status">● PAIRING SYSTEM</span>
+    <span class="status">● BOT LINKING</span>
   </div>
 </header>
 
 <main class="container">
 
   <div class="heading">
-    <h1>Connect <span>ADEZ PAIR</span></h1>
-    <p>Securely link WhatsApp and generate your session ID.</p>
+    <h1>Link Your <span>WhatsApp Bot</span></h1>
+    <p>Generate a secure code, link your bot, and get your SESSION_ID.</p>
+
+    <div class="flow" aria-label="Linking process">
+      <span><b>01</b> Generate code</span>
+      <i>→</i>
+      <span><b>02</b> Link WhatsApp</span>
+      <i>→</i>
+      <span><b>03</b> Copy session</span>
+    </div>
   </div>
 
   <!-- PHONE NUMBER FORM -->
 
   <section class="card" id="stepNumber">
-    <h2 class="card-title">WhatsApp Connection</h2>
+    <h2 class="card-title">Link WhatsApp Bot</h2>
 
     <form id="pairForm">
       <label for="number">Phone number</label>
@@ -519,7 +555,7 @@ footer strong {
       </p>
 
       <button class="btn" id="generateBtn" type="submit">
-        Get Pairing Code
+        Generate Pairing Code
       </button>
 
       <p class="error" id="error" role="alert"></p>
@@ -531,7 +567,7 @@ footer strong {
   <section class="card hidden" id="stepCode">
 
     <div class="flex">
-      <h2 class="card-title">Your Pairing Code</h2>
+      <h2 class="card-title">Step 1: Pairing Code</h2>
 
       <button
         class="copy-btn"
@@ -562,7 +598,7 @@ footer strong {
 
     <div class="waiting">
       <span class="dot"></span>
-      <span id="waitingText">Waiting for WhatsApp linking...</span>
+      <span id="waitingText">Waiting for you to link WhatsApp...</span>
     </div>
 
     <button class="btn btn-outline" id="restart1" type="button">
@@ -611,25 +647,25 @@ footer strong {
     </p>
 
     <button class="btn btn-outline" id="restart2" type="button">
-      Pair Another Number
+      Link Another Bot
     </button>
   </section>
 
   <!-- LINKING GUIDE -->
 
   <section class="guide">
-    <span class="guide-label">STEP-BY-STEP GUIDE</span>
+    <span class="guide-label">GENERATE → LINK → CONNECT</span>
 
-    <h2>How to Link Your WhatsApp</h2>
+    <h2>Link Your WhatsApp Bot</h2>
 
     <p class="guide-intro">
-      Follow these steps to connect your WhatsApp account with ADEZ PAIR.
+      Generate your code first, then use it in WhatsApp to link your bot.
     </p>
 
     <div class="step">
       <span class="step-number">01</span>
       <div class="step-content">
-        <h3>Enter your phone number</h3>
+        <h3>Enter your bot phone number</h3>
         <p>
           Enter your full international phone number.
           For Kenya, start with 254. Do not include the plus sign.
@@ -640,9 +676,9 @@ footer strong {
     <div class="step">
       <span class="step-number">02</span>
       <div class="step-content">
-        <h3>Generate your pairing code</h3>
+        <h3>Generate the linking code</h3>
         <p>
-          Click Get Pairing Code and wait for your unique code to appear.
+          Click Generate Pairing Code and wait for your unique code to appear.
         </p>
       </div>
     </div>
@@ -650,7 +686,7 @@ footer strong {
     <div class="step">
       <span class="step-number">03</span>
       <div class="step-content">
-        <h3>Open WhatsApp</h3>
+        <h3>Open WhatsApp on your phone</h3>
         <p>
           Android: Three-dot menu → Linked Devices.<br>
           iPhone: Settings → Linked Devices.
@@ -661,7 +697,7 @@ footer strong {
     <div class="step">
       <span class="step-number">04</span>
       <div class="step-content">
-        <h3>Select Link a Device</h3>
+        <h3>Choose Link with phone number</h3>
         <p>
           Choose Link with phone number instead if that option appears.
         </p>
@@ -773,8 +809,8 @@ footer strong {
 
     $('error').textContent = message;
     $('generateBtn').disabled = false;
-    $('generateBtn').textContent = 'Get Pairing Code';
-    $('waitingText').textContent = 'Waiting for WhatsApp linking...';
+    $('generateBtn').textContent = 'Generate Pairing Code';
+    $('waitingText').textContent = 'Waiting for you to link WhatsApp...';
 
     showStep('stepNumber');
   }
@@ -884,7 +920,7 @@ footer strong {
 
     $('error').textContent = '';
     $('generateBtn').disabled = true;
-    $('generateBtn').textContent = 'Generating pairing code...';
+    $('generateBtn').textContent = 'Generating linking code...';
 
     generatePairing(number).catch(error => {
       if (error.name === 'AbortError') return;
